@@ -1,436 +1,221 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bergedorfer Tierhilfe e.V. – Case Study Header</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bergedorfer Tierhilfe e.V. – Header</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FAF8F5;
-    --ink: #1E1E1E;
-    --muted: #5F5B60;
-    --sage: #8FA395;
-    --lilac: #9C7EC4;
-    --lilac-soft: #EDE6F6;
-    --border: rgba(30, 30, 30, 0.12);
-  }
+:root{
+  --ink:#1D1433;
+  --purple:#563D7C;
+  --purple-2:#6B4E96;
+  --lilac:#9C7EC4;
+  --lilac-pill:#E3D9F2;
+  --text:#2B2342;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  padding:clamp(40px,6vw,90px) 0;
+  background:
+    radial-gradient(70% 90% at 92% 40%,rgba(196,172,232,.55),transparent 70%),
+    radial-gradient(60% 70% at 10% 100%,rgba(226,214,244,.7),transparent 70%),
+    linear-gradient(120deg,#FBF9FE 0%,#F3EDFB 55%,#E9E0F7 100%);
+}
+.wrap{width:min(1200px,100% - 56px);margin-inline:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(24px,4vw,70px);align-items:center}
 
-  body {
-    background-color: var(--bg);
-    color: var(--ink);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.5;
-    overflow-x: hidden;
-  }
+/* Text */
+.brandrow{--fs:clamp(40px,5.6vw,80px);display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);margin-bottom:clamp(24px,3vw,40px)}
+.logo{height:calc(var(--fs) * 2.25);width:auto;flex:none;opacity:0;transform:scale(.8) rotate(-6deg);animation:pop .9s .1s var(--ease) forwards}
+h1{font-size:var(--fs);font-weight:700;line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
+h1 span{display:block;opacity:0;transform:translateY(22px);animation:up .9s var(--ease) forwards}
+h1 span:nth-child(1){animation-delay:.2s}
+h1 span:nth-child(2){animation-delay:.32s}
+h1 em{font-style:normal;color:var(--purple-2)}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes up{to{opacity:1;transform:none}}
 
-  .case-hero {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 72px 24px 96px;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 56px;
-    align-items: center;
-    min-height: 88vh;
-  }
+.intro{max-width:34em;font-size:clamp(15.5px,1.3vw,18px);line-height:1.6;color:var(--text);hyphens:auto;-webkit-hyphens:auto;opacity:0;transform:translateY(16px);animation:up .9s .45s var(--ease) forwards}
+.intro em{font-style:italic;font-weight:700;color:var(--purple-2)}
 
-  /* Linke Spalte: Editorial Intro */
-  .hero-copy {
-    opacity: 0;
-    transform: translateY(22px);
-    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
+.toggles{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,2.6vw,32px) 0 clamp(22px,2.6vw,30px);opacity:0;transform:translateY(16px);animation:up .9s .55s var(--ease) forwards}
+.toggles button{font:inherit;font-size:14.5px;font-weight:600;border:0;cursor:pointer;padding:11px 24px;border-radius:999px;background:var(--lilac-pill);color:#3F2D5F;transition:background .35s var(--ease),color .35s var(--ease),transform .3s var(--ease)}
+.toggles button:hover{transform:translateY(-2px);background:#D8CAED}
+.toggles button.on{background:var(--purple);color:#fff}
+.toggles button:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
 
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    color: var(--muted);
-    text-decoration: none;
-    margin-bottom: 28px;
-    transition: color 0.2s ease, transform 0.2s ease;
-  }
+.rule{height:1px;background:rgba(86,61,124,.28);max-width:min(100%,610px);margin-bottom:clamp(16px,2vw,22px);opacity:0;animation:pop 1s .65s var(--ease) forwards}
+.meta{font-size:14px;font-weight:700;color:var(--ink);opacity:0;animation:pop 1s .7s var(--ease) forwards}
 
-  .back-link:hover {
-    color: var(--ink);
-    transform: translateX(-3px);
-  }
+/* Phone */
+.stage{position:relative;display:grid;place-items:center;perspective:1300px;padding:20px 0}
+.stage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(156,126,196,.5),transparent 68%);filter:blur(40px);animation:breathe 8s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.14)}}
+.phone{position:relative;width:min(300px,64vw);aspect-ratio:441/891;transform:rotate(-4deg);transition:transform .25s ease-out;will-change:transform;opacity:0;animation:pop 1.1s .35s var(--ease) forwards}
+.screen{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(86,61,124,.28))}
+.layer-before{clip-path:inset(0 calc(100% - var(--pos,14%)) 0 0)}
+.handle{position:absolute;top:4%;bottom:4%;left:var(--pos,14%);width:44px;margin-left:-22px;z-index:4;outline:none;display:grid;place-items:center}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--lilac);box-shadow:0 0 0 1.5px #fff}
+.knob{position:relative;width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;box-shadow:0 0 0 3px #fff,0 10px 24px -8px rgba(86,61,124,.7);transition:transform .3s var(--ease)}
+.handle:hover .knob,.handle.drag .knob,.handle:focus-visible .knob{transform:scale(1.12)}
+.handle:focus-visible .knob{outline:2px solid var(--lilac);outline-offset:4px}
+.pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--lilac);animation:ring 2s ease-out infinite;opacity:0}
+@keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 
-  .tag-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--lilac-soft);
-    color: #5C447E;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 18px;
-  }
+.callout{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:8px;padding:9px 18px 9px 13px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;font-weight:500;color:#3A2B57;white-space:nowrap;box-shadow:0 10px 34px -8px rgba(156,126,196,.6),0 0 0 1px rgba(156,126,196,.12);animation:float 6s ease-in-out infinite alternate}
+.callout svg{width:17px;height:17px;fill:var(--lilac);flex:none}
+.callout.a{top:27%;right:-6%}
+.callout.b{bottom:12%;left:-14%;animation-delay:-3s}
+@keyframes float{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
 
-  .tag-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--lilac);
-  }
-
-  h1 {
-    font-size: clamp(2.1rem, 3.6vw, 3.2rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.12;
-    margin-bottom: 20px;
-  }
-
-  .hero-lead {
-    font-size: 1.08rem;
-    color: var(--muted);
-    max-width: 50ch;
-    margin-bottom: 32px;
-  }
-
-  /* Interaktive Umschalt-Pills */
-  .state-switcher {
-    display: inline-flex;
-    align-items: center;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 5px;
-    gap: 4px;
-    margin-bottom: 36px;
-  }
-
-  .state-btn {
-    border: none;
-    background: transparent;
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .state-btn.active {
-    background: var(--ink);
-    color: #FFFFFF;
-  }
-
-  .meta-grid {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    font-size: 0.88rem;
-  }
-
-  .meta-label {
-    color: var(--muted);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-
-  /* Rechte Spalte: Animierte iPhone-Bühne */
-  .phone-stage {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1200px;
-    opacity: 0;
-    transform: translateY(28px) scale(0.96);
-    animation: phoneEnter 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-  }
-
-  /* Weicher organischer Farbschein hinter dem iPhone */
-  .ambient-glow {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(156, 126, 196, 0.24) 0%, rgba(143, 163, 149, 0.12) 55%, transparent 75%);
-    filter: blur(22px);
-    z-index: 0;
-    transition: transform 0.6s ease;
-  }
-
-  .phone-comparator {
-    position: relative;
-    width: min(330px, 82vw);
-    aspect-ratio: 9 / 18.2;
-    border-radius: 46px;
-    overflow: hidden;
-    z-index: 1;
-    cursor: ew-resize;
-    user-select: none;
-    touch-action: none;
-    box-shadow:
-      0 28px 60px -18px rgba(36, 26, 52, 0.22),
-      0 8px 20px -8px rgba(30, 30, 30, 0.08);
-    transition: transform 0.18s ease-out;
-    will-change: transform;
-  }
-
-  .phone-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-  }
-
-  /* Nachher-Ebene wird über clip-path weich aufgezogen */
-  .after-layer {
-    position: absolute;
-    inset: 0;
-    clip-path: inset(0 0 0 var(--split, 100%));
-    transition: clip-path 0.08s linear;
-  }
-
-  .after-layer.smooth-transition {
-    transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* Trennlinie & ziehbarer Handle */
-  .split-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--split, 100%);
-    width: 2px;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 0 14px rgba(156, 126, 196, 0.75);
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .split-line.smooth-transition {
-    transition: left 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .split-handle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #FFFFFF;
-    color: var(--ink);
-    border: 1px solid rgba(156, 126, 196, 0.35);
-    box-shadow: 0 6px 18px rgba(36, 26, 52, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  /* Schwebende UX-Callout-Badges */
-  .floating-note {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink);
-    box-shadow: 0 10px 24px rgba(30, 30, 30, 0.08);
-    z-index: 4;
-    pointer-events: none;
-    animation: floatBob 4.5s ease-in-out infinite;
-  }
-
-  .note-top {
-    top: 16%;
-    right: -28px;
-  }
-
-  .note-bottom {
-    bottom: 22%;
-    left: -32px;
-    animation-delay: 1.8s;
-  }
-
-  @keyframes fadeUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes phoneEnter {
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @keyframes floatBob {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
-  }
-
-  @media (max-width: 900px) {
-    .case-hero {
-      grid-template-columns: 1fr;
-      text-align: center;
-      padding-top: 44px;
-    }
-    .hero-lead { margin-inline: auto; }
-    .meta-grid { justify-content: center; }
-    .note-top { right: 4px; }
-    .note-bottom { left: 4px; }
-  }
+@media(max-width:900px){
+  .hero{min-height:0}
+  .wrap{grid-template-columns:1fr;gap:34px}
+  .brandrow{--fs:clamp(36px,9.5vw,64px)}
+  .stage{padding:10px 0 20px}
+  .callout.a{right:2%}.callout.b{left:0}
+}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 36px)}
+  .brandrow{flex-direction:column;align-items:flex-start;gap:14px}
+  .logo{height:calc(var(--fs) * 2.4)}
+  .toggles button{padding:10px 16px;font-size:13.5px;flex:1 1 auto}
+  .callout{font-size:13px;padding:8px 14px 8px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .logo,h1 span,.intro,.toggles,.rule,.meta,.phone{opacity:1;transform:none}
+  .phone{transform:rotate(-4deg)}
+}
 </style>
 </head>
 <body>
 
-<section class="case-hero">
-  <!-- Linker Textbereich -->
-  <div class="hero-copy">
-    <a href="../index.html" class="back-link">← Zurück zur Übersicht</a>
-    <div>
-      <span class="tag-pill"><span class="tag-dot"></span>UX/UI &amp; Brand Redesign</span>
-    </div>
-    <h1>Bergedorfer Tierhilfe e.V.</h1>
-    <p class="hero-lead">
-      Vom unruhigen Vereins-Feed zur warmen, vertrauensbildenden Markenwelt: Ein ganzheitliches Redesign für Logo, Profilstruktur und modulare Vermittlungs-Templates.
-    </p>
+<header class="hero" id="top">
+  <div class="wrap">
 
-    <!-- Interaktive Steuerung -->
-    <div class="state-switcher" role="group" aria-label="Vorher Nachher Umschalter">
-      <button class="state-btn active" data-target="18">Nachher: Redesign</button>
-      <button class="state-btn" data-target="50">50 / 50 Vergleich</button>
-      <button class="state-btn" data-target="100">Vorher: Original</button>
+    <div class="text">
+      <div class="brandrow">
+        <img class="logo" src="../bergedorfertierhilfe/Logo.svg" alt="Neues B-Hund-Signet der Bergedorfer Tierhilfe e.V.">
+        <h1><span>Bergedorfer</span><span><em>Tierhilfe</em> e.V.</span></h1>
+      </div>
+
+      <p class="intro">Beim Tierschutz hängt so viel an <em>Gefühl und Vertrauen</em>. Wenn jemand nach einem Hund sucht, Pflegestelle werden oder spenden will, <em>darf nichts unübersichtlich oder nach Chaos wirken</em>. Deshalb habe ich das Profil neu sortiert :)</p>
+
+      <div class="toggles" role="group" aria-label="Ansicht wechseln">
+        <button type="button" data-to="0" class="on">Nachher: Redesign</button>
+        <button type="button" data-to="50">50/50 Vergleich</button>
+        <button type="button" data-to="100">Vorher: Original</button>
+      </div>
+
+      <div class="rule"></div>
+      <p class="meta">2h-Design-Sprint · Logo, Profil-Struktur &amp; Feed-System · Illustrator &amp; Figma</p>
     </div>
 
-    <div class="meta-grid">
-      <div>
-        <div class="meta-label">Rolle</div>
-        <strong>UX/UI &amp; Visual Design</strong>
-      </div>
-      <div>
-        <div class="meta-label">Fokus</div>
-        <strong>Logo, IA &amp; Feed-System</strong>
-      </div>
-      <div>
-        <div class="meta-label">Tools</div>
-        <strong>Illustrator &amp; Figma</strong>
+    <div class="stage" id="stage">
+      <span class="callout a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Notfall-Posts</span>
+      <span class="callout b"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5" ry="4"/><ellipse cx="5.5" cy="11" rx="2.1" ry="2.8"/><ellipse cx="18.5" cy="11" rx="2.1" ry="2.8"/><ellipse cx="9" cy="6.2" rx="2.1" ry="2.8"/><ellipse cx="15" cy="6.2" rx="2.1" ry="2.8"/></svg>Polaroid-Steckbriefe</span>
+
+      <div class="phone" id="phone">
+        <div class="screen" id="screen">
+          <img src="../bergedorfertierhilfe/Nachher.png" alt="Redesign des Instagram-Profils der Bergedorfer Tierhilfe e.V." draggable="false">
+          <img class="layer-before" src="../bergedorfertierhilfe/Vorher.png" alt="Originales Instagram-Profil der Bergedorfer Tierhilfe e.V." draggable="false">
+          <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Vorher/Nachher-Vergleich" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
+            <span class="knob pulse">↔</span>
+          </div>
+        </div>
       </div>
     </div>
+
   </div>
-
-  <!-- Rechte interaktive Smartphone-Bühne -->
-  <div class="phone-stage" id="phoneStage">
-    <div class="ambient-glow"></div>
-
-    <div class="floating-note note-top">✦ Neues „B“-Hund-Signet</div>
-    <div class="floating-note note-bottom">✦ Polaroid-Steckbriefe</div>
-
-    <div class="phone-comparator" id="comparator" style="--split: 100%;">
-      <!-- Basis: Vorher.jpg -->
-      <img src="../bergedorfertierhilfe/Vorher.jpg" alt="Instagram Profil Vorher" class="phone-img" />
-
-      <!-- Aufdeckende Ebene: Nachher.jpg -->
-      <div class="after-layer smooth-transition" id="afterLayer">
-        <img src="../bergedorfertierhilfe/Nachher.jpg" alt="Instagram Profil Nachher Redesign" class="phone-img" />
-      </div>
-
-      <!-- Licht-Wipe-Linie -->
-      <div class="split-line smooth-transition" id="splitLine">
-        <div class="split-handle">↔</div>
-      </div>
-    </div>
-  </div>
-</section>
+</header>
 
 <script>
-  const comparator = document.getElementById('comparator');
-  const afterLayer = document.getElementById('afterLayer');
-  const splitLine = document.getElementById('splitLine');
-  const buttons = document.querySelectorAll('.state-btn');
-  let isDragging = false;
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var screen = document.getElementById('screen'),
+      handle = document.getElementById('handle'),
+      btns = document.querySelectorAll('.toggles button'),
+      phone = document.getElementById('phone'),
+      stage = document.getElementById('stage'),
+      pos = 100, raf = null, dragging = false;
 
-  function setSplit(percent, smooth = false) {
-    const clamped = Math.max(0, Math.min(100, percent));
-    afterLayer.classList.toggle('smooth-transition', smooth);
-    splitLine.classList.toggle('smooth-transition', smooth);
-    comparator.style.setProperty('--split', clamped + '%');
+  function setPos(p){
+    pos = Math.max(0, Math.min(100, p));
+    screen.style.setProperty('--pos', pos + '%');
+    handle.setAttribute('aria-valuenow', Math.round(pos));
+    var near = [0,50,100].reduce(function(a,b){ return Math.abs(b-pos) < Math.abs(a-pos) ? b : a; });
+    var active = Math.abs(near-pos) <= 16 ? near : -1;
+    btns.forEach(function(b){ b.classList.toggle('on', +b.dataset.to === active); });
+  }
+  function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+  function animate(to, dur){
+    cancelAnimationFrame(raf);
+    if(reduce){ setPos(to); return; }
+    var from = pos, t0 = null;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var t = Math.min(1,(ts-t0)/dur);
+      setPos(from + (to-from)*ease(t));
+      if(t < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  function fromEvent(e){
+    var r = screen.getBoundingClientRect();
+    setPos((e.clientX - r.left) / r.width * 100);
   }
 
-  // Automatische Intro-Reveal-Animation beim Laden (wischt von Vorher -> Nachher)
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      setSplit(14, true);
-    }, 650);
+  screen.addEventListener('pointerdown', function(e){
+    dragging = true; cancelAnimationFrame(raf);
+    handle.classList.add('drag');
+    handle.querySelector('.knob').classList.remove('pulse');
+    try{ screen.setPointerCapture(e.pointerId); }catch(_){}
+    fromEvent(e);
   });
+  screen.addEventListener('pointermove', function(e){ if(dragging) fromEvent(e); });
+  function end(){ dragging = false; handle.classList.remove('drag'); }
+  screen.addEventListener('pointerup', end);
+  screen.addEventListener('pointercancel', end);
 
-  // Button-Steuerung
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      setSplit(Number(btn.dataset.target), true);
+  handle.addEventListener('keydown', function(e){
+    var s = e.shiftKey ? 10 : 4;
+    if(e.key === 'ArrowLeft'){ cancelAnimationFrame(raf); setPos(pos - s); e.preventDefault(); }
+    if(e.key === 'ArrowRight'){ cancelAnimationFrame(raf); setPos(pos + s); e.preventDefault(); }
+    if(e.key === 'Home'){ setPos(0); e.preventDefault(); }
+    if(e.key === 'End'){ setPos(100); e.preventDefault(); }
+  });
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      handle.querySelector('.knob').classList.remove('pulse');
+      animate(+b.dataset.to, 1100);
     });
   });
 
-  // Ziehen per Maus oder Touch
-  function updateFromPointer(clientX) {
-    const rect = comparator.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percent = (x / rect.width) * 100;
-    setSplit(percent, false);
+  /* Intro: Vorher → Nachher, stoppt bei ca. 14 % */
+  setPos(100);
+  setTimeout(function(){ animate(14, 2400); }, reduce ? 0 : 900);
+
+  /* sanfter 3D-Tilt */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine && !reduce){
+    stage.addEventListener('mousemove', function(e){
+      if(dragging) return;
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      phone.style.transform = 'rotate(-4deg) rotateY(' + (x*14) + 'deg) rotateX(' + (-y*10) + 'deg)';
+    });
+    stage.addEventListener('mouseleave', function(){ phone.style.transform = ''; });
   }
-
-  comparator.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    comparator.setPointerCapture(e.pointerId);
-    updateFromPointer(e.clientX);
-  });
-
-  comparator.addEventListener('pointermove', (e) => {
-    if (isDragging) {
-      updateFromPointer(e.clientX);
-    }
-    const rect = comparator.getBoundingClientRect();
-    const relX = (e.clientX - rect.left) / rect.width - 0.5;
-    const relY = (e.clientY - rect.top) / rect.height - 0.5;
-    comparator.style.transform = `rotateY(${relX * 10}deg) rotateX(${-relY * 8}deg)`;
-  });
-
-  comparator.addEventListener('pointerup', () => {
-    isDragging = false;
-  });
-
-  comparator.addEventListener('pointerleave', () => {
-    isDragging = false;
-    comparator.style.transform = 'rotateY(0deg) rotateX(0deg)';
-  });
+})();
 </script>
-
 </body>
 </html>
-```[cite: 22, 23]
-
-Falls `bergedorfertierhilfe` doch direkt *innerhalb* von `projekte/` liegt (`projekte/bergedorfertierhilfe/Vorher.jpg`), nimm einfach das `../` vor `bergedorfertierhilfe/` wieder weg[cite: 22, 23].
