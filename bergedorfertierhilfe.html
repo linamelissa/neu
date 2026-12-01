@@ -214,176 +214,170 @@ h2 em{color:var(--lilac-d)}
   .hd-logo,h1 span,.hd-intro,.hd-tg,.hd-rule,.hd-meta,.hd-phone{opacity:1;transform:none}
 }
 
-/* ===== C · Fließender Übergang + Kachel-Galerie (beitrag1–3 + hintergrund) ===== */
+/* ===== C · Trennbalken mit Verlauf + enge Figma-Kachel-Fächerung ===== */
 .feed-showcase{
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  padding:clamp(76px,9vw,122px) 0 clamp(72px,8vw,110px);
-  background:linear-gradient(180deg,#FBF8FE 0%,#EFE7FA 14%,#EAE1F8 100%);
-}
-.feed-divider{
-  position:relative;
-  width:min(820px,100% - 48px);
-  height:3px;
-  margin:0 auto clamp(34px,4.5vw,54px);
-  border-radius:999px;
-  background:linear-gradient(90deg,transparent 0%,rgba(156,126,196,.45) 22%,var(--pu) 50%,rgba(156,126,196,.45) 78%,transparent 100%);
-  box-shadow:0 6px 22px rgba(107,78,150,.28);
-}
-.feed-divider::after{
-  content:"";
-  position:absolute;
-  left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  width:11px;height:11px;
-  border-radius:50%;
-  background:#fff;
-  border:2.5px solid var(--pu);
-  box-shadow:0 0 0 6px rgba(156,126,196,.22);
+  padding:clamp(92px,11vw,146px) 0 clamp(76px,9vw,116px);
+  background:linear-gradient(180deg,#FBF8FE 0%,#EFE6FB 18%,#E7DCF7 100%);
 }
 
-/* Pfad passend zur GitHub-Struktur: projekte/bergedorfertierhilfe/hintergrund.jpg */
+/* Dicker violetter Trennbalken oben, der nach rechts sanft ausläuft */
+.feed-bar{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:clamp(26px,3.2vw,38px);
+  background:linear-gradient(90deg,#7B4FC8 0%,#9A74DA 34%,#C7B0ED 64%,rgba(236,227,250,0) 92%);
+  pointer-events:none;
+}
+
+/* hintergrund.jpg als weiches Kachelmuster */
 .feed-bg-tile{
   position:absolute;
   inset:0;
   z-index:-1;
   background-image:url('projekte/bergedorfertierhilfe/hintergrund.jpg');
-  background-size:min(920px,100vw) auto;
+  background-size:min(960px,100vw) auto;
   background-repeat:repeat;
-  opacity:.52;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 84%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 84%,transparent 100%);
+  opacity:.58;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 88%,transparent 100%);
   pointer-events:none;
 }
 
+/* Kompakte, eng überlappende 3er-Kachel-Bühne wie im Figma-Entwurf */
 .feed-deck{
   position:relative;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(18px,3vw,34px);
-  align-items:center;
-  max-width:980px;
-  margin:clamp(38px,5vw,58px) auto 0;
+  width:min(620px,100%);
+  height:clamp(260px,31vw,328px);
+  margin:0 auto;
   perspective:1400px;
 }
 
 .post-card{
-  position:relative;
+  position:absolute;
+  top:50%;left:50%;
+  width:clamp(165px,19vw,210px);
+  aspect-ratio:3/4;
   appearance:none;
   -webkit-appearance:none;
   border:0;
   background:transparent;
   padding:0;
   cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:14px;
   transition:transform .6s var(--spring),filter .45s var(--ease),opacity .45s var(--ease);
 }
 .post-card .frame{
   position:relative;
-  width:100%;
-  max-width:290px;
-  aspect-ratio:3/4;
-  border-radius:20px;
+  width:100%;height:100%;
+  border-radius:14px;
   overflow:hidden;
   background:#fff;
-  box-shadow:0 22px 44px -22px rgba(42,24,78,.42),0 0 0 1px rgba(86,61,124,.18);
-  transition:transform .6s var(--spring),box-shadow .45s var(--ease);
+  box-shadow:0 20px 40px -16px rgba(42,24,78,.46),0 0 0 1px rgba(86,61,124,.18);
+  transition:box-shadow .45s var(--ease);
 }
 .post-card img{
   width:100%;height:100%;object-fit:cover;
   pointer-events:none;user-select:none;
 }
 
-.post-card[data-slot="0"]{transform:rotate(-5deg) translateY(10px);z-index:2}
-.post-card[data-slot="1"]{transform:scale(1.06) translateY(-8px);z-index:4}
-.post-card[data-slot="1"] .frame{box-shadow:0 32px 64px -22px rgba(60,34,112,.55),0 0 0 3px #fff,0 0 0 6px rgba(156,126,196,.55)}
-.post-card[data-slot="2"]{transform:rotate(5deg) translateY(10px);z-index:2}
-
-.post-card:not([data-slot="1"]){opacity:.88;filter:saturate(.88)}
-.post-card:not([data-slot="1"]):hover{opacity:1;filter:saturate(1)}
-.post-card[data-slot="0"]:hover{transform:rotate(-2.5deg) translateY(-4px)}
-.post-card[data-slot="2"]:hover{transform:rotate(2.5deg) translateY(-4px)}
-
-.post-tag{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:6px 14px;border-radius:999px;
-  font-size:12.5px;font-weight:700;letter-spacing:.02em;
-  background:rgba(255,255,255,.92);color:var(--pu);
-  box-shadow:0 8px 20px -10px rgba(60,40,100,.4),inset 0 0 0 1px rgba(86,61,124,.18);
+/* Eng überlappend wie in image_191026 */
+.post-card[data-slot="0"]{
+  transform:translate(-134%,-46%) rotate(-5.5deg) scale(.94);
+  z-index:2;
+  opacity:.93;
 }
-.post-card[data-slot="1"] .post-tag{
-  background:linear-gradient(135deg,var(--lilac-d),var(--pu));color:#fff;box-shadow:0 12px 24px -10px rgba(86,61,124,.75);
+.post-card[data-slot="1"]{
+  transform:translate(-50%,-52%) rotate(0deg) scale(1.06);
+  z-index:5;
+  opacity:1;
+}
+.post-card[data-slot="1"] .frame{
+  box-shadow:0 28px 54px -16px rgba(54,30,104,.56),0 0 0 2px rgba(255,255,255,.92);
+}
+.post-card[data-slot="2"]{
+  transform:translate(34%,-46%) rotate(5.5deg) scale(.94);
+  z-index:2;
+  opacity:.93;
 }
 
+.post-card[data-slot="0"]:hover{
+  transform:translate(-138%,-50%) rotate(-3deg) scale(.97);
+  opacity:1;
+  z-index:4;
+}
+.post-card[data-slot="2"]:hover{
+  transform:translate(38%,-50%) rotate(3deg) scale(.97);
+  opacity:1;
+  z-index:4;
+}
+
+/* Drei kompakte Text-Karten darunter */
 .note-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(14px,2.2vw,24px);
-  max-width:980px;
-  margin:clamp(34px,4.5vw,48px) auto 0;
+  gap:clamp(14px,2vw,22px);
+  max-width:780px;
+  margin:clamp(30px,4vw,44px) auto 0;
 }
 .note-box{
   position:relative;
-  text-align:left;
+  text-align:center;
   width:100%;
   border:0;
   cursor:pointer;
-  padding:20px 22px;
-  border-radius:14px;
-  background:rgba(241,233,252,.82);
+  padding:18px 18px 20px;
+  border-radius:12px;
+  background:rgba(233,225,246,.76);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  box-shadow:inset 0 0 0 1px rgba(107,78,150,.28),0 14px 28px -20px rgba(42,24,78,.35);
+  box-shadow:inset 0 0 0 1px rgba(107,78,150,.32),0 14px 28px -20px rgba(42,24,78,.32);
   transition:transform .45s var(--spring),background .3s,box-shadow .35s;
 }
-.note-box:hover{transform:translateY(-3px);background:rgba(255,255,255,.92)}
+.note-box:hover{transform:translateY(-3px);background:rgba(244,239,252,.94)}
 .note-box.is-active{
-  background:rgba(255,255,255,.96);
-  box-shadow:inset 0 0 0 1.5px var(--lilac-d),0 20px 36px -18px rgba(86,61,124,.45);
+  background:rgba(246,241,253,.96);
+  box-shadow:inset 0 0 0 1.5px var(--lilac-d),0 18px 34px -18px rgba(86,61,124,.42);
 }
 .note-box.is-active::before{
   content:"";
   position:absolute;
-  top:-10px;left:50%;
+  top:-11px;left:50%;
   transform:translateX(-50%);
-  width:24px;height:24px;
+  width:22px;height:22px;
   border-radius:50%;
-  background:var(--lilac-d);
-  box-shadow:0 6px 14px rgba(86,61,124,.4);
+  background:var(--lilac);
+  box-shadow:0 4px 12px rgba(86,61,124,.35);
 }
 .note-box.is-active::after{
   content:"";
   position:absolute;
-  top:-4px;left:50%;
+  top:-5px;left:50%;
   transform:translateX(-50%) rotate(45deg);
-  width:7px;height:7px;
+  width:6px;height:6px;
   border-top:2px solid #fff;
   border-left:2px solid #fff;
 }
 .note-box p{
-  font-size:14.5px;line-height:1.52;color:var(--ink);font-weight:500;
+  font-size:13.5px;line-height:1.48;color:var(--ink);font-weight:500;
 }
 .note-box p em{
   font-style:italic;font-weight:700;color:var(--lilac-d);
 }
-.note-box small{
-  display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--soft);
-}
 
-@media(max-width:860px){
-  .feed-deck{grid-template-columns:1fr;max-width:340px;gap:22px}
-  .post-card[data-slot="0"],.post-card[data-slot="1"],.post-card[data-slot="2"]{transform:none;opacity:1;filter:none}
-  .note-grid{grid-template-columns:1fr;max-width:520px}
+@media(max-width:740px){
+  .feed-deck{height:235px}
+  .post-card{width:142px}
+  .post-card[data-slot="0"]{transform:translate(-118%,-46%) rotate(-5deg) scale(.92)}
+  .post-card[data-slot="2"]{transform:translate(18%,-46%) rotate(5deg) scale(.92)}
+  .note-grid{grid-template-columns:1fr;max-width:440px}
 }
 
 /* ===== D · Sinnvolles Tagebuch & fließender Übergang in den Footer ===== */
 .journal-wrap-sec{
   position:relative;
   padding:clamp(76px,9vw,120px) 0 0;
-  background:linear-gradient(180deg,#EAE1F8 0%,#F5EFFC 34%,#E4D8F6 74%,#1B122E 100%);
+  background:linear-gradient(180deg,#E7DCF7 0%,#F5EFFC 34%,#E4D8F6 74%,#1B122E 100%);
 }
 .journal-scroll-space{
   position:relative;
@@ -589,53 +583,43 @@ h2 em{color:var(--lilac-d)}
   <i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i>
 </section>
 
-<!-- ============ C · Kachel-Galerie mit fließendem Trennstrich ============ -->
+<!-- ============ C · Trennbalken & Kachel-Fächer ============ -->
 <section class="feed-showcase" id="feed" aria-label="Feed-Kacheln im Vergleich">
+  <div class="feed-bar" aria-hidden="true"></div>
   <div class="feed-bg-tile" aria-hidden="true"></div>
-  <div class="feed-divider" aria-hidden="true"></div>
 
   <div class="wrap">
-    <div class="eyebrow rv">Das Feed-System</div>
-    <h2 class="rv" style="--d:.05s">Klare Kacheln für <em>jede Situation.</em></h2>
-    <p class="sub rv" style="--d:.1s">Klick auf eine Kachel oder Notiz, um den Beitrag in den Fokus zu holen.</p>
-
     <div class="feed-deck" id="feedDeck">
       <button type="button" class="post-card" data-idx="0" data-slot="0" aria-label="Beitrag Pflegestelle in den Fokus holen">
         <span class="frame">
           <img src="projekte/bergedorfertierhilfe/beitrag3.jpg" alt="Themen-Post Zuhause auf Zeit schenken für Pflegestellen">
         </span>
-        <span class="post-tag">Pflegestelle</span>
       </button>
 
       <button type="button" class="post-card" data-idx="1" data-slot="1" aria-label="Polaroid-Steckbrief Lumi in den Fokus holen">
         <span class="frame">
           <img src="projekte/bergedorfertierhilfe/beitrag1.jpg" alt="Polaroid-Steckbrief für Hund Lumi">
         </span>
-        <span class="post-tag">Polaroid-Steckbrief</span>
       </button>
 
       <button type="button" class="post-card" data-idx="2" data-slot="2" aria-label="Notfall-Post Vermisst in den Fokus holen">
         <span class="frame">
           <img src="projekte/bergedorfertierhilfe/beitrag2.jpg" alt="Notfall-Post Vermisst mit markantem Rahmen">
         </span>
-        <span class="post-tag">Notfall</span>
       </button>
     </div>
 
     <div class="note-grid" id="noteGrid">
       <button type="button" class="note-box" data-idx="0">
         <p><em>Pflegestellen</em> brauchen Orientierung und Herz: Ein ruhiger Themenpost erklärt, wie vorübergehendes Zuhausesein funktioniert.</p>
-        <small>Für Pflegestellen · Themen-Kachel</small>
       </button>
 
       <button type="button" class="note-box is-active" data-idx="1">
         <p><em>Polaroid-Steckbriefe</em> geben jedem Tier Ruhe: Name, Alter, Größe und Wesen sind auf einen Blick erfassbar.</p>
-        <small>Für Adoptant:innen · Vermittlungs-Kachel</small>
       </button>
 
       <button type="button" class="note-box" data-idx="2">
         <p><em>Notfall-Posts</em> müssen sofort auffallen: Ein klarer Rahmen macht Such- und Hilferufe schnell teilbar.</p>
-        <small>Für Unterstützer:innen · Eil-Kachel</small>
       </button>
     </div>
   </div>
