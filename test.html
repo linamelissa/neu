@@ -51,7 +51,7 @@
   --side-ink: #ffffff;
   --side-soft: #d2d2d2;
   --side-line: #4a4a4a;
-  --side-deco: rgba(255, 255, 255, 0.09); /* Farbe des Namens am Rand */
+  --side-deco: rgba(255, 255, 255, 0.11); /* Farbe des Namens am Rand */
   --grain: 0.28;                          /* Stärke der Körnung: 0 = keine */
   --photo-filter: none;                   /* Schwarz-Weiß-Foto: grayscale(1) */
 
@@ -133,22 +133,24 @@ a { color: inherit; }
   min-height: 100vh;
 }
 
-/* ---------- Seitenleiste (nicht scrollbar, passt sich der Fensterhöhe an) ---------- */
+/* ---------- Seitenleiste: klebt oben, unten abgerundet, nicht scrollbar ---------- */
 .sidebar {
   position: sticky;
-  top: 12px;
+  top: 0;
   flex: none;
   width: var(--side-w);
-  height: calc(100vh - 24px);
-  height: calc(100dvh - 24px);
-  margin: 12px;
-  padding: 16px 18px 12px;
+  height: calc(100vh - 12px);
+  height: calc(100dvh - 12px);
+  margin: 0 12px 12px;
+  padding: 22px 18px 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: space-between; /* verteilt freien Platz als Luft zwischen die Bereiche */
+  gap: 8px;
   background: var(--side-bg);
   color: var(--side-ink);
-  border-radius: 28px;
+  border-radius: 0 0 28px 28px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
@@ -167,14 +169,18 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-/* Profil: das Foto nimmt den übrigen Platz und schrumpft bei kleinen Fenstern */
-.profile { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+/* Kurze Trennstriche */
+.divider { flex: none; width: 96px; height: 0; border-top: 1.5px solid var(--side-line); }
+.divider--inner { margin: clamp(8px, 1.6vh, 14px) 0; }
+.rule { width: 96px; margin: 6px 0 6px 10px; border: 0; border-top: 1px solid var(--side-line); }
+
+/* Profil: das Foto ist klein und schrumpft bei niedrigen Fenstern zuerst */
+.profile { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
 
 .photo {
   position: relative;
-  flex: 1 1 200px;
-  min-height: 72px;
-  max-height: 300px;
+  flex: 0 1 172px;
+  min-height: 56px;
   border-radius: 18px 72px 18px 18px;
   overflow: hidden;
   background: #333;
@@ -213,28 +219,19 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
-.intro {
-  flex: none;
-  margin-top: clamp(8px, 1.6vh, 16px);
-  padding-top: clamp(8px, 1.5vh, 14px);
-  border-top: 1.5px solid var(--side-line);
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--side-soft);
-  text-wrap: pretty;
-}
+.intro { flex: none; font-size: 13.5px; line-height: 1.45; color: var(--side-soft); text-wrap: pretty; }
 .intro strong { color: #fff; font-weight: 700; }
 .tagline { flex: none; margin-top: 8px; font-size: 12.5px; font-style: italic; line-height: 1.45; color: var(--side-soft); text-wrap: pretty; }
 
 /* Navigation */
-.nav { flex: none; margin-top: clamp(8px, 1.5vh, 14px); padding-top: clamp(6px, 1.2vh, 10px); border-top: 1.5px solid var(--side-line); }
+.nav { flex: none; }
 .nav li + li { margin-top: 1px; }
 .nav a {
   position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: clamp(30px, 4.4vh, 38px);
+  min-height: clamp(28px, 4vh, 36px);
   padding: 3px 10px;
   border-radius: 12px;
   font-size: 13.5px;
@@ -252,24 +249,9 @@ a { color: inherit; }
   border-radius: 50%;
   background: #fff;
 }
-.rule { margin: 5px 10px; border: 0; border-top: 1px solid var(--side-line); }
 
-/* Filter */
-.filter { flex: none; margin-top: clamp(8px, 1.5vh, 14px); }
-.filter-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; padding-top: clamp(6px, 1.2vh, 10px); border-top: 1.5px solid var(--side-line); }
-.filter-head h2 { font: 700 16px/1.2 var(--font-display); color: #fff; }
-.link-btn {
-  padding: 4px;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 12px;
-  color: var(--side-soft);
-  text-decoration: underline;
-  cursor: pointer;
-}
-.link-btn:hover { color: #fff; }
-
+/* Filter (ohne Überschrift) */
+.filter { flex: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
   display: inline-flex;
@@ -295,20 +277,27 @@ a { color: inherit; }
 }
 .chip[aria-pressed="true"] .icon { display: block; }
 
-/* Fußzeile: "Impressum & Datenschutz" und Sprache nebeneinander */
-.foot {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: clamp(8px, 1.4vh, 12px);
-  padding-top: clamp(6px, 1.1vh, 10px);
-  border-top: 1.5px solid var(--side-line);
+/* "zurücksetzen" belegt immer seinen Platz, damit nichts springt */
+.link-btn {
+  display: block;
+  height: 24px;
+  margin-top: 2px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--side-soft);
+  text-decoration: underline;
+  cursor: pointer;
 }
-.legal { font-size: 11.5px; color: var(--side-soft); white-space: nowrap; }
-.legal a { display: inline-block; padding: 4px 1px; color: var(--side-soft); text-decoration: underline; }
-.legal a:hover { color: #fff; }
+.link-btn:hover { color: #fff; }
+.is-off { visibility: hidden; }
+
+/* Fußzeile: "Impressum & Datenschutz" (eine Seite) und Sprache nebeneinander */
+.foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.legal { padding: 4px 1px; font-size: 11.5px; color: var(--side-soft); text-decoration: underline; white-space: nowrap; }
+.legal:hover { color: #fff; }
 
 .lang {
   flex: none;
@@ -324,24 +313,23 @@ a { color: inherit; }
 .lang span { padding: 3px 10px; border-radius: 13px; color: var(--side-soft); }
 .lang span.is-active { background: #fff; color: #111; font-weight: 700; }
 
-/* Namen am Rand: groß, an der rechten Kante abgeschnitten, ganz leicht heller als der Grund */
+/* Namen am Rand: groß, nur ein kleines Stück an der rechten Kante abgeschnitten */
 .side-name {
   position: absolute !important;
-  right: -9px;
-  bottom: 40px;
+  right: -2px;
+  bottom: 46px;
   z-index: 0 !important;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font: 700 min(52px, 5.2vh)/1 var(--font-display);
+  font: 700 min(50px, 5vh)/1 var(--font-display);
   color: var(--side-deco);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
 }
 
-/* Niedrige Fenster: weniger Text, damit nichts abgeschnitten wird */
-@media (min-width: 821px) and (max-height: 820px) { .tagline { display: none; } }
-@media (min-width: 821px) and (max-height: 680px) { .intro { display: none; } .side-name { display: none; } }
+/* Sehr niedrige Fenster: zuerst verschwindet die Dekoration */
+@media (min-width: 821px) and (max-height: 640px) { .side-name { display: none; } }
 
 /* ---------- Inhalt ---------- */
 .content {
@@ -421,9 +409,8 @@ a { color: inherit; }
 
 @media (max-width: 820px) {
   .layout { flex-direction: column; align-items: stretch; }
-  .sidebar { position: static; width: auto; height: auto; margin: 10px; }
-  .profile { flex: none; }
-  .photo { flex: none; height: 260px; max-height: none; }
+  .sidebar { position: static; width: auto; height: auto; margin: 0 10px 10px; justify-content: flex-start; gap: 14px; }
+  .photo { flex: none; height: 220px; }
   .side-name { display: none; }
   .content { padding: 8px 14px 40px; }
   .pin { grid-template-columns: 1fr; }
@@ -464,9 +451,12 @@ a { color: inherit; }
           <img src="profilbild.jpg" width="480" height="440" alt="Porträt von Lina Melissa Arndt" data-i18n-alt="photo_alt">
         </div>
         <p class="name"><span class="name-first">Lina</span> <span class="name-last">Melissa Arndt</span></p>
+        <div class="divider divider--inner" aria-hidden="true"></div>
         <p class="intro" data-i18n-html="intro">Ausgebildete <strong>Mediengestalterin Digital &amp; Print</strong>, aktuell im B.A. <strong class="nw">UX-Design</strong>.</p>
         <p class="tagline" data-i18n="tagline">Ich gestalte digitale Produkte und visuelle Systeme mit Struktur und Gefühl.</p>
       </div>
+
+      <div class="divider" aria-hidden="true"></div>
 
       <nav class="nav" aria-label="Hauptmenü" data-i18n-aria="nav_label">
         <ul>
@@ -482,17 +472,19 @@ a { color: inherit; }
         </ul>
       </nav>
 
+      <div class="divider" aria-hidden="true"></div>
+
       <!-- Filter: Hashtags mit Mehrfachauswahl -->
       <div class="filter">
-        <div class="filter-head">
-          <h2 id="filterTitle" data-i18n="filter">Filtern</h2>
-          <button class="link-btn" id="filterReset" type="button" hidden data-i18n="reset">zurücksetzen</button>
-        </div>
-        <div class="chips" id="chips" role="group" aria-labelledby="filterTitle"></div>
+        <div class="chips" id="chips" role="group" aria-label="Filtern" data-i18n-aria="filter"></div>
+        <button class="link-btn is-off" id="filterReset" type="button" tabindex="-1" data-i18n="reset">zurücksetzen</button>
       </div>
 
+      <div class="divider" aria-hidden="true"></div>
+
       <div class="foot">
-        <p class="legal"><a href="impressum.html" data-i18n="imp">Impressum</a> <span aria-hidden="true">&amp;</span> <a href="datenschutz.html" data-i18n="priv">Datenschutz</a></p>
+        <!-- EINE gemeinsame Seite für Impressum und Datenschutz -->
+        <a class="legal" href="impressum-datenschutz.html" data-i18n="legal">Impressum &amp; Datenschutz</a>
         <button class="lang" id="langToggle" type="button" aria-label="Switch to English">
           <span class="is-active" data-lang="de" aria-hidden="true">DE</span>
           <span data-lang="en" aria-hidden="true">EN</span>
@@ -604,7 +596,7 @@ a { color: inherit; }
       home: "Willkommen", work: "Arbeiten", about: "Über mich",
       cv: "Lebenslauf", contact: "Kontakt",
       filter: "Filtern", reset: "zurücksetzen",
-      imp: "Impressum", priv: "Datenschutz",
+      legal: "Impressum & Datenschutz",
       h1: "Arbeiten",
       badge_pinned: "Angepinnt", badge_case: "Case Study",
       pin_desc: "Social-Connection-App im Gewand einer Stadtentdeckung: Research, Prototyp und Usability-Tests.",
@@ -627,7 +619,7 @@ a { color: inherit; }
       home: "Welcome", work: "My work", about: "About me",
       cv: "Resume", contact: "Contact",
       filter: "Filter", reset: "reset",
-      imp: "Imprint", priv: "Privacy",
+      legal: "Imprint & Privacy",
       h1: "My work",
       badge_pinned: "Pinned", badge_case: "Case study",
       pin_desc: "A social connection app disguised as a city discovery app: research, prototype and usability tests.",
@@ -726,7 +718,9 @@ a { color: inherit; }
       ? t("count_all").replace("{n}", tiles.length)
       : t("count_some").replace("{n}", shown).replace("{t}", tiles.length);
 
-    $("#filterReset").hidden = active.length === 0;
+    var reset = $("#filterReset");
+    reset.classList.toggle("is-off", active.length === 0);
+    reset.tabIndex = active.length === 0 ? -1 : 0;
     updateUrl();
   }
 
