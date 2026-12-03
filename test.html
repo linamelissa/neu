@@ -21,7 +21,7 @@
 /* ---- Schrift "BlurWeb Bold" (selbst gehostet) ----
    Lege die Schriftdatei in einen Ordner "fonts" neben diese Datei, genau so benannt:
    fonts/BlurWeb-BoldW03-Regular.woff2   (oder .woff / .ttf)
-   Plus Jakarta Sans steckt schon in dieser Datei (weiter oben im Block "schriften"). */
+   Plus Jakarta Sans steckt schon in dieser Datei (Block "schriften" oben). */
 @font-face {
   font-family: "BlurWeb";
   src: local("BlurWeb-BoldW03-Regular"),
@@ -51,11 +51,12 @@
   --side-ink: #ffffff;
   --side-soft: #d2d2d2;
   --side-line: #4a4a4a;
-  --photo-filter: none; /* für ein Schwarz-Weiß-Foto: grayscale(1) */
+  --side-deco: rgba(255, 255, 255, 0.09); /* Farbe des Namens am Rand */
+  --grain: 0.28;                          /* Stärke der Körnung: 0 = keine */
+  --photo-filter: none;                   /* Schwarz-Weiß-Foto: grayscale(1) */
 
   /* Maße */
   --side-w: 272px;
-  --side-w-col: 84px;
   --gap: 8px;
 
   /* Schriften */
@@ -149,7 +150,6 @@ a { color: inherit; }
   color: var(--side-ink);
   border-radius: 28px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-  transition: width 0.2s ease;
 }
 
 .sidebar > * { position: relative; z-index: 1; }
@@ -161,29 +161,11 @@ a { color: inherit; }
   inset: 0;
   z-index: 2;
   border-radius: inherit;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.8 0 0 0 -0.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -0.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
   background-size: 240px 240px;
-  opacity: 0.45;
+  opacity: var(--grain);
   pointer-events: none;
 }
-
-.sidebar-toggle {
-  position: absolute;
-  top: 26px;
-  right: 26px;
-  z-index: 3;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  color: #111;
-  cursor: pointer;
-}
-.sidebar-toggle .icon { width: 18px; height: 18px; transition: transform 0.2s ease; }
 
 /* Profil: das Foto nimmt den übrigen Platz und schrumpft bei kleinen Fenstern */
 .profile { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -247,12 +229,12 @@ a { color: inherit; }
 /* Navigation */
 .nav { flex: none; margin-top: clamp(8px, 1.5vh, 14px); padding-top: clamp(6px, 1.2vh, 10px); border-top: 1.5px solid var(--side-line); }
 .nav li + li { margin-top: 1px; }
-.nav a, .legal a {
+.nav a {
   position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: clamp(28px, 4vh, 36px);
+  min-height: clamp(30px, 4.4vh, 38px);
   padding: 3px 10px;
   border-radius: 12px;
   font-size: 13.5px;
@@ -274,36 +256,6 @@ a { color: inherit; }
 
 /* Filter */
 .filter { flex: none; margin-top: clamp(8px, 1.5vh, 14px); }
-.nav-btn {
-  display: none;
-  position: relative;
-  width: 52px;
-  height: 42px;
-  margin: 0 auto;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--side-soft);
-  cursor: pointer;
-}
-.nav-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
-.badge-count {
-  position: absolute;
-  top: 2px;
-  right: 6px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: #fff;
-  color: #111;
-  font-size: 11px;
-  font-weight: 700;
-}
 .filter-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; padding-top: clamp(6px, 1.2vh, 10px); border-top: 1.5px solid var(--side-line); }
 .filter-head h2 { font: 700 16px/1.2 var(--font-display); color: #fff; }
 .link-btn {
@@ -343,7 +295,7 @@ a { color: inherit; }
 }
 .chip[aria-pressed="true"] .icon { display: block; }
 
-/* Fußzeile: Impressum, Datenschutz, Sprache */
+/* Fußzeile: "Impressum & Datenschutz" und Sprache nebeneinander */
 .foot {
   flex: none;
   display: flex;
@@ -354,12 +306,12 @@ a { color: inherit; }
   padding-top: clamp(6px, 1.1vh, 10px);
   border-top: 1.5px solid var(--side-line);
 }
-.legal { display: flex; gap: 8px; }
-.legal a { min-height: 26px; padding: 2px 4px; font-size: 12px; text-decoration: underline; }
+.legal { font-size: 11.5px; color: var(--side-soft); white-space: nowrap; }
+.legal a { display: inline-block; padding: 4px 1px; color: var(--side-soft); text-decoration: underline; }
 .legal a:hover { color: #fff; }
-.legal .icon { display: none; }
 
 .lang {
+  flex: none;
   display: flex;
   padding: 3px;
   border: 0;
@@ -372,68 +324,24 @@ a { color: inherit; }
 .lang span { padding: 3px 10px; border-radius: 13px; color: var(--side-soft); }
 .lang span.is-active { background: #fff; color: #111; font-weight: 700; }
 
-/* Senkrechter Name als Dekoration (läuft nach oben aus, ohne den Text zu stören) */
+/* Namen am Rand: groß, an der rechten Kante abgeschnitten, ganz leicht heller als der Grund */
 .side-name {
   position: absolute !important;
-  right: 8px;
-  bottom: 46px;
+  right: -9px;
+  bottom: 40px;
   z-index: 0 !important;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font: 700 min(54px, 4.6vh)/1 var(--font-display);
-  color: rgba(255, 255, 255, 0.07);
+  font: 700 min(52px, 5.2vh)/1 var(--font-display);
+  color: var(--side-deco);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
-          mask-image: linear-gradient(to top, #000 55%, transparent);
 }
 
 /* Niedrige Fenster: weniger Text, damit nichts abgeschnitten wird */
 @media (min-width: 821px) and (max-height: 820px) { .tagline { display: none; } }
 @media (min-width: 821px) and (max-height: 680px) { .intro { display: none; } .side-name { display: none; } }
-
-/* ---------- Eingeklappte Seitenleiste (nur Desktop) ---------- */
-@media (min-width: 821px) {
-  .sidebar.is-collapsed { width: var(--side-w-col); padding-left: 16px; padding-right: 16px; }
-  .is-collapsed .sidebar-toggle { right: 26px; top: 12px; }
-  .is-collapsed .sidebar-toggle .icon { transform: rotate(180deg); }
-  .is-collapsed .profile { flex: none; margin-top: 40px; }
-  .is-collapsed .photo { flex: none; width: 52px; height: 52px; min-height: 0; margin: 0 auto; border-radius: 14px 24px 14px 14px; }
-  .is-collapsed .name, .is-collapsed .intro, .is-collapsed .tagline,
-  .is-collapsed .label, .is-collapsed .side-name {
-    position: absolute !important;
-    display: block;
-    width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-  }
-  .is-collapsed .nav { margin-top: 14px; }
-  .is-collapsed .nav a, .is-collapsed .legal a { justify-content: center; padding: 6px 0; }
-  .is-collapsed .nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.14); }
-  .is-collapsed .nav a[aria-current="page"]::before { display: none; }
-  .is-collapsed .filter-body { display: none; }
-  .is-collapsed .nav-btn { display: grid; }
-  .is-collapsed .foot { flex-direction: column; gap: 6px; border-top: 0; }
-  .is-collapsed .legal { flex-direction: column; gap: 0; }
-  .is-collapsed .legal .icon { display: block; }
-  .is-collapsed .lang span:not(.is-active) { display: none; }
-
-  /* Beschriftung beim Hover/Fokus, wenn eingeklappt */
-  .is-collapsed [data-tip]:hover::after,
-  .is-collapsed [data-tip]:focus-visible::after {
-    content: attr(data-tip);
-    position: fixed;
-    left: calc(var(--side-w-col) + 28px);
-    padding: 5px 12px;
-    border-radius: 14px;
-    background: #fff;
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 400;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    z-index: 10;
-  }
-}
 
 /* ---------- Inhalt ---------- */
 .content {
@@ -516,7 +424,7 @@ a { color: inherit; }
   .sidebar { position: static; width: auto; height: auto; margin: 10px; }
   .profile { flex: none; }
   .photo { flex: none; height: 260px; max-height: none; }
-  .sidebar-toggle, .side-name, .nav-btn { display: none; }
+  .side-name { display: none; }
   .content { padding: 8px 14px 40px; }
   .pin { grid-template-columns: 1fr; }
 }
@@ -525,7 +433,6 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
@@ -538,13 +445,8 @@ a { color: inherit; }
       <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
       <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-      <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
-      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12"/><path d="M6 7 3 14a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></symbol>
     </defs>
   </svg>
@@ -554,14 +456,10 @@ a { color: inherit; }
   <div class="layout">
 
     <!-- ============ SEITENLEISTE ============ -->
-    <aside class="sidebar" id="sidebar" aria-label="Seitenleiste" data-i18n-aria="side_label">
-
-      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="sidebar">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
-        <span class="sr-only" id="toggleLabel">Seitenleiste einklappen</span>
-      </button>
+    <aside class="sidebar" aria-label="Seitenleiste" data-i18n-aria="side_label">
 
       <div class="profile">
+        <!-- profilbild.jpg liegt direkt neben dieser Datei -->
         <div class="photo" id="photo">
           <img src="profilbild.jpg" width="480" height="440" alt="Porträt von Lina Melissa Arndt" data-i18n-alt="photo_alt">
         </div>
@@ -572,44 +470,33 @@ a { color: inherit; }
 
       <nav class="nav" aria-label="Hauptmenü" data-i18n-aria="nav_label">
         <ul>
-          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="label" data-i18n="home">Willkommen</span></a></li>
-          <li><a href="#" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"/></svg><span class="label" data-i18n="work">Arbeiten</span></a></li>
-          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="label" data-i18n="about">Über mich</span></a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span data-i18n="home">Willkommen</span></a></li>
+          <li><a href="#" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"/></svg><span data-i18n="work">Arbeiten</span></a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span data-i18n="about">Über mich</span></a></li>
         </ul>
         <hr class="rule">
         <ul>
-          <li><a href="lebenslauf.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><span class="label" data-i18n="cv">Lebenslauf</span></a></li>
-          <li><a href="https://www.linkedin.com/in/linamelissa" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg><span class="label">LinkedIn</span></a></li>
-          <li><a href="mailto:lina-melissa@web.de"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span class="label" data-i18n="contact">Kontakt</span></a></li>
+          <li><a href="lebenslauf.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><span data-i18n="cv">Lebenslauf</span></a></li>
+          <!-- Auf der Kontakt-Seite stehen E-Mail und LinkedIn -->
+          <li><a href="kontakt.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span data-i18n="contact">Kontakt</span></a></li>
         </ul>
       </nav>
 
-      <!-- Filter: ausgeklappt als Hashtags, eingeklappt als ein Knopf mit Zahl -->
+      <!-- Filter: Hashtags mit Mehrfachauswahl -->
       <div class="filter">
-        <button class="nav-btn" id="filterOpen" type="button">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hash"/></svg>
-          <span class="badge-count" id="filterCount" aria-hidden="true" hidden>0</span>
-          <span class="sr-only" id="filterOpenLabel">Filter öffnen</span>
-        </button>
-        <div class="filter-body">
-          <div class="filter-head">
-            <h2 id="filterTitle" data-i18n="filter">Filtern</h2>
-            <button class="link-btn" id="filterReset" type="button" hidden data-i18n="reset">zurücksetzen</button>
-          </div>
-          <div class="chips" id="chips" role="group" aria-labelledby="filterTitle"></div>
+        <div class="filter-head">
+          <h2 id="filterTitle" data-i18n="filter">Filtern</h2>
+          <button class="link-btn" id="filterReset" type="button" hidden data-i18n="reset">zurücksetzen</button>
         </div>
+        <div class="chips" id="chips" role="group" aria-labelledby="filterTitle"></div>
       </div>
 
       <div class="foot">
-      <div class="legal">
-        <a href="impressum.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span class="label" data-i18n="imp">Impressum</span></a>
-        <a href="datenschutz.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span class="label" data-i18n="priv">Datenschutz</span></a>
-      </div>
-
-      <button class="lang" id="langToggle" type="button" aria-label="Switch to English">
-        <span class="is-active" data-lang="de" aria-hidden="true">DE</span>
-        <span data-lang="en" aria-hidden="true">EN</span>
-      </button>
+        <p class="legal"><a href="impressum.html" data-i18n="imp">Impressum</a> <span aria-hidden="true">&amp;</span> <a href="datenschutz.html" data-i18n="priv">Datenschutz</a></p>
+        <button class="lang" id="langToggle" type="button" aria-label="Switch to English">
+          <span class="is-active" data-lang="de" aria-hidden="true">DE</span>
+          <span data-lang="en" aria-hidden="true">EN</span>
+        </button>
       </div>
 
       <!-- reine Dekoration, wird von Screenreadern ignoriert -->
@@ -700,7 +587,7 @@ a { color: inherit; }
 
   <script>
 /* =========================================================
-   Portfolio Lina Melissa Arndt – Seitenleiste, Filter, Sprache
+   Portfolio Lina Melissa Arndt – Filter und Sprache
    ========================================================= */
 (function () {
   "use strict";
@@ -726,9 +613,6 @@ a { color: inherit; }
       t_sunset: "Abendrot", t_desk: "Schreibtisch", t_cards: "Visitenkarten",
       t_figure: "Figurenstudie", t_flyer: "Flyer",
       t_note: "Warum ich Kontrast jetzt zuerst prüfe, bevor ich Farben schön finde.",
-      collapse: "Seitenleiste einklappen", expand: "Seitenleiste ausklappen",
-      filter_open: "Filter öffnen",
-      filter_active: "aktiv",
       count_all: "{n} Einträge",
       count_some: "{n} von {t} Einträgen",
       lang_switch: "Switch to English"
@@ -752,9 +636,6 @@ a { color: inherit; }
       t_sunset: "Sunset", t_desk: "Desk", t_cards: "Business cards",
       t_figure: "Figure study", t_flyer: "Flyer",
       t_note: "Why I check contrast first now, before deciding colours look nice.",
-      collapse: "Collapse sidebar", expand: "Expand sidebar",
-      filter_open: "Open filters",
-      filter_active: "active",
       count_all: "{n} entries",
       count_some: "{n} of {t} entries",
       lang_switch: "Auf Deutsch wechseln"
@@ -763,11 +644,11 @@ a { color: inherit; }
 
   /* ---------- Hashtags (id muss zu data-tags im HTML passen) ---------- */
   var TAGS = [
-    { id: "uxui",    de: "#uxui",         en: "#uxui" },
-    { id: "3dgrafik", de: "#3dgrafik",    en: "#3d-graphics" },
-    { id: "print",   de: "#print",        en: "#print" },
-    { id: "skizzen", de: "#skizzen",      en: "#sketches" },
-    { id: "acryl",   de: "#acrylmalerei", en: "#acrylic" }
+    { id: "uxui",     de: "#uxui",         en: "#uxui" },
+    { id: "3dgrafik", de: "#3dgrafik",     en: "#3d-graphics" },
+    { id: "print",    de: "#print",        en: "#print" },
+    { id: "skizzen",  de: "#skizzen",      en: "#sketches" },
+    { id: "acryl",    de: "#acrylmalerei", en: "#acrylic" }
   ];
 
   /* ---------- Hilfsfunktionen ---------- */
@@ -802,15 +683,8 @@ a { color: inherit; }
     $$(".lang span").forEach(function (s) { s.classList.toggle("is-active", s.getAttribute("data-lang") === lang); });
     $("#langToggle").setAttribute("aria-label", t("lang_switch"));
 
-    /* Beschriftungen für die eingeklappte Leiste */
-    $$(".nav a, .legal a").forEach(function (a) {
-      var label = $(".label", a);
-      if (label) { a.setAttribute("data-tip", label.textContent); }
-    });
-
     renderChips();
     renderTileTags();
-    updateToggleLabel();
     applyFilter();
   }
 
@@ -848,19 +722,11 @@ a { color: inherit; }
       if (match) { shown++; }
     });
 
-    var text = active.length === 0
+    $("#count").textContent = active.length === 0
       ? t("count_all").replace("{n}", tiles.length)
       : t("count_some").replace("{n}", shown).replace("{t}", tiles.length);
-    $("#count").textContent = text;
 
     $("#filterReset").hidden = active.length === 0;
-
-    var badge = $("#filterCount");
-    badge.hidden = active.length === 0;
-    badge.textContent = active.length;
-    $("#filterOpenLabel").textContent = t("filter_open") + (active.length ? ", " + active.length + " " + t("filter_active") : "");
-    $("#filterOpen").setAttribute("data-tip", t("filter_open"));
-
     updateUrl();
   }
 
@@ -900,32 +766,6 @@ a { color: inherit; }
     if (first) { first.focus(); }
   });
 
-  /* ---------- Seitenleiste ein-/ausklappen ---------- */
-  var sidebar = $("#sidebar");
-  var toggle = $("#sidebarToggle");
-
-  function updateToggleLabel() {
-    var collapsed = sidebar.classList.contains("is-collapsed");
-    $("#toggleLabel").textContent = collapsed ? t("expand") : t("collapse");
-    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
-  }
-
-  function setCollapsed(value) {
-    sidebar.classList.toggle("is-collapsed", value);
-    store("sidebarCollapsed", value ? "1" : "0");
-    updateToggleLabel();
-  }
-
-  toggle.addEventListener("click", function () {
-    setCollapsed(!sidebar.classList.contains("is-collapsed"));
-  });
-
-  $("#filterOpen").addEventListener("click", function () {
-    setCollapsed(false);
-    var first = $(".chip");
-    if (first) { first.focus(); }
-  });
-
   /* ---------- Sprache umschalten ---------- */
   $("#langToggle").addEventListener("click", function () {
     lang = lang === "de" ? "en" : "de";
@@ -936,12 +776,10 @@ a { color: inherit; }
   /* ---------- Foto-Fallback (zeigt "LA", falls profilbild.jpg fehlt) ---------- */
   var photo = $("#photo");
   var img = $("img", photo);
-  function checkPhoto() { if (img.complete && img.naturalWidth === 0) { photo.classList.add("no-photo"); } }
   img.addEventListener("error", function () { photo.classList.add("no-photo"); });
-  checkPhoto();
+  if (img.complete && img.naturalWidth === 0) { photo.classList.add("no-photo"); }
 
   /* ---------- Start ---------- */
-  if (store("sidebarCollapsed") === "1") { sidebar.classList.add("is-collapsed"); }
   readUrl();
   applyLang();
 })();
