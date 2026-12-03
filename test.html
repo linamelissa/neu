@@ -56,7 +56,7 @@
   --photo-filter: none;                   /* Schwarz-Weiß-Foto: grayscale(1) */
 
   /* Maße */
-  --side-w: 300px;
+  --side-w: 252px;
   --gap: 8px;
 
   /* Schriften */
@@ -141,8 +141,8 @@ a { color: inherit; }
   width: var(--side-w);
   height: calc(100vh - 12px);
   height: calc(100dvh - 12px);
-  margin: 0 12px 12px;
-  padding: 22px 20px 14px;
+  margin: 0 12px 12px 32px;
+  padding: 22px 18px 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -227,7 +227,7 @@ a { color: inherit; }
 
 /* Navigation */
 .nav { flex: none; }
-.nav li + li { margin-top: 1px; }
+.nav li + li { margin-top: 2px; }
 .nav a {
   position: relative;
   display: flex;
@@ -297,8 +297,8 @@ a { color: inherit; }
 .is-off { visibility: hidden; }
 
 /* Fußzeile: "Impressum & Datenschutz" (eine Seite) und Sprache nebeneinander */
-.foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.legal { padding: 4px 1px; font-size: 11.5px; color: var(--side-soft); text-decoration: underline; white-space: nowrap; }
+.foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.legal { padding: 4px 1px; font-size: 11px; color: var(--side-soft); text-decoration: underline; white-space: nowrap; }
 .legal:hover { color: #fff; }
 
 .lang {
@@ -312,7 +312,7 @@ a { color: inherit; }
   font-size: 12px;
   cursor: pointer;
 }
-.lang span { padding: 3px 10px; border-radius: 13px; color: var(--side-soft); }
+.lang span { padding: 3px 8px; border-radius: 13px; color: var(--side-soft); }
 .lang span.is-active { background: #fff; color: #111; font-weight: 700; }
 
 /* Namen am Rand: groß, nur ein kleines Stück an der rechten Kante abgeschnitten */
@@ -462,15 +462,11 @@ a { color: inherit; }
 
       <nav class="nav" aria-label="Hauptmenü" data-i18n-aria="nav_label">
         <ul>
-          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span data-i18n="home">Willkommen</span></a></li>
-          <li><a href="#" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"/></svg><span data-i18n="work">Arbeiten</span></a></li>
-          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span data-i18n="about">Über mich</span></a></li>
-        </ul>
-        <hr class="rule">
-        <ul>
-          <li><a href="lebenslauf.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><span data-i18n="cv">Lebenslauf</span></a></li>
+          <li><a href="#" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"/></svg><span data-i18n="feed">Feed</span></a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span data-i18n="about">Das bin ich</span></a></li>
+          <li><a href="lebenslauf.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><span data-i18n="cv">Bis hierher</span></a></li>
           <!-- Auf der Kontakt-Seite stehen E-Mail und LinkedIn -->
-          <li><a href="kontakt.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span data-i18n="contact">Kontakt</span></a></li>
+          <li><a href="kontakt.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span data-i18n="contact">Sag hi</span></a></li>
         </ul>
       </nav>
 
@@ -595,8 +591,8 @@ a { color: inherit; }
       photo_alt: "Porträt von Lina Melissa Arndt",
       intro: "Ausgebildete <strong>Mediengestalterin Digital &amp; Print</strong>, aktuell im B.A. <strong class='nw'>UX-Design</strong>.",
       tagline: "Ich gestalte digitale Produkte und visuelle Systeme mit Struktur und Gefühl.",
-      home: "Willkommen", work: "Arbeiten", about: "Über mich",
-      cv: "Lebenslauf", contact: "Kontakt",
+      feed: "Feed", about: "Das bin ich",
+      cv: "Bis hierher", contact: "Sag hi",
       filter: "Filtern", reset: "zurücksetzen",
       legal: "Impressum & Datenschutz",
       h1: "Arbeiten",
@@ -618,8 +614,8 @@ a { color: inherit; }
       photo_alt: "Portrait of Lina Melissa Arndt",
       intro: "Trained <strong>digital and print media designer</strong>, currently studying for a B.A. in <strong class='nw'>UX design</strong>.",
       tagline: "I design digital products and visual systems with structure and feeling.",
-      home: "Welcome", work: "My work", about: "About me",
-      cv: "Resume", contact: "Contact",
+      feed: "Feed", about: "That's me",
+      cv: "So far", contact: "Say hi",
       filter: "Filter", reset: "reset",
       legal: "Imprint & Privacy",
       h1: "My work",
